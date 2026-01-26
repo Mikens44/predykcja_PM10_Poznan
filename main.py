@@ -64,7 +64,7 @@ with open(PHASE2_CSV, mode='w', newline='', encoding="utf-8") as f:
          "ODCH STD", "LICZBA PRÓB", "PU_DOLNY", "PU_GÓRNY", "SZEROKOŚĆ", "STOSUNEK"])
 
 # wczytujemy dane z pliku Excela
-df = pd.read_excel("../Poznań.xlsx", sheet_name="Sheet1")
+df = pd.read_excel("Poznań.xlsx", sheet_name="Sheet1")
 df = df.drop(columns=["ul. Spychalskiego", "ul. Szymanowskiego", "ul. Dąbrowskiego"])
 df = df.sort_values("Date").dropna().reset_index(drop=True)
 

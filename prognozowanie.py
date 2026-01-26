@@ -6,7 +6,7 @@ from LSTMModel import LSTMModel
 
 
 # === 1️⃣ Wczytanie zapisanego modelu i parametrów ===
-checkpoint = torch.load("prognozowanie/model.pth", map_location=torch.device("cpu"))
+checkpoint = torch.load("model.pth", map_location=torch.device("cpu"))
 
 model_state = checkpoint["model_state"]
 cechy = checkpoint["cechy"]
@@ -17,7 +17,6 @@ PREDICT_HORIZON = 1
 # === 2️⃣ Odzyskanie modelu ===
 model = LSTMModel(
     input_size=len(cechy),
-    predict_horizon=PREDICT_HORIZON,
     hidden_size=params["hidden_size"],
     num_layers=params["num_layers"],
     dropout=params["dropout"],
